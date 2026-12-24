@@ -124,7 +124,7 @@ model: with `φ = ½ σ:P:σ − ½ σ_ref(ε̄p)²` the flow rule `Δεp = Δλ
 theorem: `Cep = A − (A:n ⊗ A:n) a / (a n:A:n + b)` with `A = (S + Δλ P)⁻¹`, `n = P:σ`,
 `a = 1 − σ_ref H Δλ / σ̄` and `b = σ_ref H σ̄`.
 """
-function return_mapping(mat::WoodCrushing, ε::SymmetricTensor{2,3}, st::PointState; tol = 1e-12, maxiter = 60)
+function return_mapping(mat::WoodCrushing, ε::SymmetricTensor{2,3}, st::PointState; tol = 1e-9, maxiter = 60)
     C = mat.elastic.C; P = mat.P; S = mat.S
     εe = ε - st.εp
     σtr = C ⊡ εe
